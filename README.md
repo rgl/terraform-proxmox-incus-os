@@ -14,7 +14,7 @@ Set your Proxmox details:
 
 ```bash
 # see https://registry.terraform.io/providers/bpg/proxmox/latest/docs#argument-reference
-# see environment variables at https://github.com/bpg/terraform-provider-proxmox/blob/v0.111.0/proxmoxtf/provider/provider.go#L52-L61
+# see environment variables at https://github.com/bpg/terraform-provider-proxmox/blob/v0.116.0/proxmoxtf/provider/provider.go#L52-L61
 # NB this expects that the proxmox_pve_node_username user has passwordless ssh key authentication and sudo.
 cat >secrets-proxmox.sh <<EOF
 unset HTTPS_PROXY
@@ -53,9 +53,9 @@ Get information about incus os and incus:
 
 ```bash
 # see https://linuxcontainers.org/incus-os/docs/main/reference/api/
-# see https://github.com/lxc/incus-os/blob/202606270249/doc/rest-api.yaml
-# see https://github.com/lxc/incus-os/tree/202606270249/incus-osd/internal/rest
-# see https://github.com/lxc/incus-os/blob/202606270249/incus-osd/internal/rest/server.go
+# see https://github.com/lxc/incus-os/blob/202610102006/doc/rest-api.yaml
+# see https://github.com/lxc/incus-os/tree/202610102006/incus-osd/internal/rest
+# see https://github.com/lxc/incus-os/blob/202610102006/incus-osd/internal/rest/server.go
 incus admin os show incus-os-example:
 incus query incus-os-example:/os/1.0
 incus admin os system security show incus-os-example:
@@ -74,9 +74,12 @@ incus query incus-os-example:/os/1.0/services/ovn
 incus admin os application list incus-os-example:
 incus query incus-os-example:/os/1.0/applications
 incus query incus-os-example:/os/1.0/applications/incus
+incus admin os debug log incus-os-example:
+incus admin os debug processes incus-os-example:
 incus query incus-os-example:/os/1.0/debug
 incus query incus-os-example:/os/1.0/debug/log
 incus query incus-os-example:/os/1.0/debug/processes | jq -r .
+incus query incus-os-example:/os/1.0/debug/kernel | jq '{architecture, cpu_baseline, version, modules: ([.modules[] | select(.in_use) | .name] | join(","))}'
 incus info incus-os-example:
 ```
 
@@ -112,6 +115,9 @@ incus exec incus-os-example:debian-vm -- ip addr
 incus exec incus-os-example:debian-vm -- mount
 incus exec incus-os-example:debian-vm -- df -h
 incus exec incus-os-example:debian-vm -- ps -efww --forest
+incus low-level nvram list incus-os-example:debian-vm
+incus low-level nvram get incus-os-example:debian-vm BootOrder
+incus low-level nvram get incus-os-example:debian-vm Boot0000
 incus stop incus-os-example:debian-vm
 incus delete incus-os-example:debian-vm
 ```
@@ -120,8 +126,8 @@ Reboot or poweroff incus os:
 
 ```bash
 # see https://linuxcontainers.org/incus-os/docs/main/reference/api/
-# see https://github.com/lxc/incus-os/blob/202606270249/doc/rest-api.yaml
-# see https://github.com/lxc/incus-os/blob/202606270249/incus-osd/internal/rest/api_system.go
+# see https://github.com/lxc/incus-os/blob/202610102006/doc/rest-api.yaml
+# see https://github.com/lxc/incus-os/blob/202610102006/incus-osd/internal/rest/api_system.go
 incus query -X POST incus-os-example:/os/1.0/system/:reboot
 incus query -X POST incus-os-example:/os/1.0/system/:poweroff
 # NB there is also a incus admin sub-command for these actions, but those ask
