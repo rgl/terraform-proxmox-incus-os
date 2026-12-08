@@ -14,7 +14,7 @@ Set your Proxmox details:
 
 ```bash
 # see https://registry.terraform.io/providers/bpg/proxmox/latest/docs#argument-reference
-# see environment variables at https://github.com/bpg/terraform-provider-proxmox/blob/v0.116.0/proxmoxtf/provider/provider.go#L52-L61
+# see environment variables at https://github.com/bpg/terraform-provider-proxmox/blob/v0.125.1/proxmoxtf/provider/provider.go#L52-L61
 # NB this expects that the proxmox_pve_node_username user has passwordless ssh key authentication and sudo.
 cat >secrets-proxmox.sh <<EOF
 unset HTTPS_PROXY
@@ -53,9 +53,9 @@ Get information about incus os and incus:
 
 ```bash
 # see https://linuxcontainers.org/incus-os/docs/main/reference/api/
-# see https://github.com/lxc/incus-os/blob/202610102006/doc/rest-api.yaml
-# see https://github.com/lxc/incus-os/tree/202610102006/incus-osd/internal/rest
-# see https://github.com/lxc/incus-os/blob/202610102006/incus-osd/internal/rest/server.go
+# see https://github.com/lxc/incus-os/blob/202612070351/doc/rest-api.yaml
+# see https://github.com/lxc/incus-os/tree/202612070351/incus-osd/internal/rest
+# see https://github.com/lxc/incus-os/blob/202612070351/incus-osd/internal/rest/server.go
 incus admin os show incus-os-example:
 incus query incus-os-example:/os/1.0
 incus admin os system security show incus-os-example:
@@ -126,10 +126,10 @@ Reboot or poweroff incus os:
 
 ```bash
 # see https://linuxcontainers.org/incus-os/docs/main/reference/api/
-# see https://github.com/lxc/incus-os/blob/202610102006/doc/rest-api.yaml
-# see https://github.com/lxc/incus-os/blob/202610102006/incus-osd/internal/rest/api_system.go
-incus query -X POST incus-os-example:/os/1.0/system/:reboot
-incus query -X POST incus-os-example:/os/1.0/system/:poweroff
+# see https://github.com/lxc/incus-os/blob/202612070351/doc/rest-api.yaml
+# see https://github.com/lxc/incus-os/blob/202612070351/incus-osd/internal/rest/api_system.go
+incus query -X POST -d '{}' incus-os-example:/os/1.0/system/:reboot
+incus query -X POST -d '{}' incus-os-example:/os/1.0/system/:poweroff
 # NB there is also a incus admin sub-command for these actions, but those ask
 #    for confirmation and do not have a flag to automatically confirm the
 #    action, so we have to workaround that with the `yes` command.
